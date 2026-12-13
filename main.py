@@ -9,7 +9,7 @@ import json
 
 # --- بيانات البوت والقناة ---
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "9253898713:AAG7DORGHvrXBbGWGRRyPCaQW3dJm2SmmXI")
-CHANNEL_ID = os.environ.get("CHANNEL_ID", "") # ضع يوزر قناتك في Render مثل @MyChannel
+CHANNEL_ID = os.environ.get("CHANNEL_ID", "@gogelplaypoint")
 # --------------------------
 
 # توقيت دمشق (UTC+3)
@@ -29,7 +29,8 @@ def run_web():
     app.run(host='0.0.0.0', port=port)
 
 def tg_request(method, params):
-    url = f"https://telegram.org{BOT_TOKEN}/{method}"
+    base = "https://telegram.org"
+    url = base + BOT_TOKEN + "/" + method
     data = urllib.parse.urlencode(params).encode('utf-8')
     try:
         req = urllib.request.Request(url, data=data)
@@ -70,7 +71,7 @@ async def main():
     })
 
     if not res or not res.get("ok"):
-        print(f"❌ فشل النشر في القناة، تأكد من رفع البوت كمشرف وكتابة يوزر القناة صح: {res}", flush=True)
+        print(f"❌ فشل النشر في القناة: {res}", flush=True)
         return
 
     message_id = res["result"]["message_id"]
